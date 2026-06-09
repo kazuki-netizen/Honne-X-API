@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Honne Admin</title>
+    <link rel="stylesheet" href="admin.css?v=20260608-language-controls">
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="sidebar">
+        <a class="admin-brand" href="#overview" aria-label="Honne Admin">
+          <span class="brand-mark">H</span>
+          <span>
+            <span class="brand-title">Honne Admin</span>
+            <span class="brand-caption">Local control panel</span>
+          </span>
+        </a>
+        <nav class="side-nav" aria-label="管理ナビゲーション">
+          <a href="#overview">Overview</a>
+          <a href="#runs">Runs</a>
+          <a href="#prompts">Prompts</a>
+          <a href="#museum-definition">Museum</a>
+          <a href="#pickup">Pickup</a>
+          <a href="#config">Config</a>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" id="overview">
+          <div>
+            <p class="eyebrow">Local dashboard</p>
+            <h1>Honne pickup operations</h1>
+          </div>
+          <div class="status-strip" id="statusStrip">
+            <span class="status-dot idle"></span>
+            <span id="statusText">待機中</span>
+          </div>
+        </section>
+
+        <section class="panel settings-panel" id="config">
+          <div class="panel-heading">
+            <div>
+              <h2>接続設定</h2>
+              <p>secretはこのブラウザセッションだけに保持されます。</p>
+            </div>
+            <button class="icon-button" id="saveSettingsButton" type="button" title="保存" aria-label="保存">
+              <span aria-hidden="true">✓</span>
+            </button>
+          </div>
+          <div class="field-grid">
+            <label>
+              <span>本番API endpoint</span>
+              <input id="endpointInput" type="url" spellcheck="false">
+            </label>
+            <label>
+              <span>CRON_SECRET</span>
+              <input id="secretInput" type="password" autocomplete="off" spellcheck="false">
+            </label>
+            <label>
+              <span>force idempotency prefix</span>
+              <input id="idempotencyPrefixInput" type="text" spellcheck="false">
+            </label>
+            <label>
+              <span>audience</span>
+              <select id="audienceInput">
+                <option value="">指定なし</option>
+                <option value="business_it">business_it</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="grid two-columns" id="runs">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>ポストスケジュール</h2>
+                <p>本番APIのdryRunから今日のJST枠を取得します。</p>
+              </div>
+              <button class="icon-button" id="refreshScheduleButton" type="button" title="更新" aria-label="更新">
+                <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+            <div class="schedule-summary">
+              <div>
+                <span class="metric-label">date</span>
+                <strong id="scheduleDate">-</strong>
+              </div>
+              <div>
+                <span class="metric-label">now</span>
+                <strong id="scheduleNow">-</strong>
+              </div>
+              <div>
+                <span class="metric-label">next</span>
+                <strong id="scheduleNext">-</strong>
+              </div>
+            </div>
+            <div class="schedule-list" id="scheduleList" aria-live="polite"></div>
+            <p class="inline-note" id="scheduleNote"></p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>テスト実行</h2>
+                <p>通常投稿はクラウドscheduler専用です。ここでは通常枠の確認とテスト投稿だけを行います。</p>
+              </div>
+            </div>
+            <div class="run-controls">
+              <label class="switch-row">
+                <input id="highFollowerInput" type="checkbox">
+                <span>3万フォロワー以上を要求</span>
+              </label>
+              <button class="primary-button" id="normalRunButton" type="button">
+                <span aria-hidden="true">▶</span>
+                通常枠確認
+              </button>
+              <button class="danger-button" id="forceRunButton" type="button">
+                <span aria-hidden="true">⚡</span>
+                テスト実行
+              </button>
+            </div>
+            <div class="run-state-grid" id="runStateGrid">
+              <div><span class="metric-label">state</span><strong id="runState">idle</strong></div>
+              <div><span class="metric-label">mode</span><strong id="runMode">-</strong></div>
+              <div><span class="metric-label">started</span><strong id="runStarted">-</strong></div>
+              <div><span class="metric-label">duration</span><strong id="runDuration">-</strong></div>
+            </div>
+            <div class="result-box">
+              <div class="result-heading">
+                <span>実行結果</span>
+                <button class="ghost-button" id="clearResultButton" type="button">clear</button>
+              </div>
+              <pre id="runResult">{}</pre>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel metrics-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>コスト計測</h2>
+              <p>最後の実行レスポンスに含まれるmetricsを表示します。</p>
+            </div>
+          </div>
+          <div class="metric-grid" id="metricGrid">
+            <div><span class="metric-label">search</span><strong>-</strong></div>
+            <div><span class="metric-label">selection</span><strong>-</strong></div>
+            <div><span class="metric-label">image</span><strong>-</strong></div>
+            <div><span class="metric-label">verified</span><strong>-</strong></div>
+          </div>
+        </section>
+
+
+        <section class="panel" id="museum-definition">
+          <div class="panel-heading">
+            <div>
+              <h2>web美術館の定義</h2>
+              <p>エージェントへ接続する前に、このweb美術館がどうあるべきかを空欄から定義します。</p>
+            </div>
+            <button class="primary-button" id="saveMuseumDefinitionButton" type="button">保存</button>
+          </div>
+          <div class="museum-definition-grid">
+            <label>
+              <span>存在目的</span>
+              <textarea id="museumPurpose" spellcheck="false"></textarea>
+            </label>
+            <label>
+              <span>体験</span>
+              <textarea id="museumExperience" spellcheck="false"></textarea>
+            </label>
+          </div>
+          <p class="inline-note">この定義は保存・本番設定ファイルへの書き出し対象ですが、現時点では探索・抽出・返信・画像生成プロンプトには接続していません。</p>
+        </section>
+
+        <section class="panel" id="prompts">
+          <div class="panel-heading">
+            <div>
+              <h2>プロンプト調整</h2>
+              <p>保存は下書き、pushしてdeployは本番設定ファイルをこの内容で置き換えます。</p>
+            </div>
+            <div class="button-row">
+              <button class="ghost-button" id="resetPromptsButton" type="button">reset</button>
+              <button class="primary-button" id="savePromptsButton" type="button">保存</button>
+              <button class="ghost-button" id="applyProductionConfigButton" type="button">設定ファイルへ書き出し</button>
+            </div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Prompt sections">
+            <button class="tab-button active" type="button" data-prompt-tab="search">探索</button>
+            <button class="tab-button" type="button" data-prompt-tab="highFollowerSearch">高フォロワー探索</button>
+            <button class="tab-button" type="button" data-prompt-tab="selection">抽出</button>
+            <button class="tab-button" type="button" data-prompt-tab="selectionContract">抽出JSON仕様</button>
+            <button class="tab-button" type="button" data-prompt-tab="authorAnalysis">作者分析</button>
+            <button class="tab-button" type="button" data-prompt-tab="reply">返信</button>
+            <button class="tab-button" type="button" data-prompt-tab="artwork">絵</button>
+            <button class="tab-button" type="button" data-prompt-tab="imageGuard">画像禁止事項</button>
+          </div>
+          <div class="prompt-editor">
+            <textarea id="promptTextarea" spellcheck="false"></textarea>
+            <aside class="prompt-side">
+              <h3 id="promptTitle">探索プロンプト</h3>
+              <p id="promptDescription">X searchで候補URLを拾うための条件です。</p>
+              <dl>
+                <div><dt>chars</dt><dd id="promptChars">0</dd></div>
+                <div><dt>反映</dt><dd>pushしてdeployで本番置換</dd></div>
+                <div><dt>variables</dt><dd id="promptPlaceholders">-</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel" id="pickup">
+          <div class="panel-heading">
+            <div>
+              <h2>拾うツイートの管理</h2>
+              <p>採用する声とNG要素を運用メモとして管理します。</p>
+            </div>
+            <button class="primary-button" id="savePolicyButton" type="button">保存</button>
+          </div>
+          <div class="field-grid language-control-grid">
+            <label>
+              <span>探索/抽出モード</span>
+              <select id="languageModeInput">
+                <option value="japanese">日本語専用</option>
+                <option value="multilingual">多言語</option>
+                <option value="custom">custom</option>
+              </select>
+            </label>
+            <label>
+              <span>X検索 lang</span>
+              <input id="xSearchLangInput" type="text" spellcheck="false">
+            </label>
+            <label>
+              <span>出力言語</span>
+              <input id="outputLanguageInput" type="text" spellcheck="false">
+            </label>
+            <label>
+              <span>対象ソース</span>
+              <input id="sourceLanguageInput" type="text" spellcheck="false">
+            </label>
+          </div>
+          <label class="wide-field language-rule-field">
+            <span>抽出言語ルール</span>
+            <textarea id="selectionLanguageRuleInput" spellcheck="false"></textarea>
+          </label>
+          <label class="wide-field">
+            <span>言語設定 JSON</span>
+            <textarea id="languageSettingsTextarea" spellcheck="false"></textarea>
+          </label>
+          <p class="field-error" id="languageSettingsError"></p>
+          <div class="policy-grid">
+            <label>
+              <span>採用したい投稿</span>
+              <textarea id="positivePolicy" spellcheck="false"></textarea>
+            </label>
+            <label>
+              <span>除外する投稿</span>
+              <textarea id="negativePolicy" spellcheck="false"></textarea>
+            </label>
+            <label>
+              <span>探索メモ</span>
+              <textarea id="operatorNotes" spellcheck="false"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" id="image-process">
+          <div class="panel-heading">
+            <div>
+              <h2>実行プロンプト支配</h2>
+              <p>探索、抽出、作者分析、返信、画像生成で本番へ送られる編集対象を表示します。</p>
+            </div>
+          </div>
+          <div class="image-process-grid">
+            <div>
+              <span class="metric-label">実行段階</span>
+              <ol class="process-steps">
+                <li>探索 / 高フォロワー探索</li>
+                <li>抽出 / 抽出JSON仕様</li>
+                <li>作者分析 / 返信</li>
+                <li>絵 / 画像禁止事項</li>
+              </ol>
+            </div>
+            <div>
+              <span class="metric-label">編集できる根幹設定</span>
+              <ul class="process-list">
+                <li>探索 / 抽出 / 返信 / 絵の各プロンプト</li>
+                <li>採用ポリシー / 言語設定 / フォールバック検索語</li>
+                <li>画像生成は Prompts の 絵 / 画像禁止事項 の2軸だけ</li>
+              </ul>
+            </div>
+            <div>
+              <span class="metric-label">使える変数</span>
+              <ul class="process-list">
+                <li>{{verified_candidates}} / {{selected_post_context}}</li>
+                <li>{{author_analysis}} / {{public_author_context}}</li>
+                <li>{{original_post}} / {{surface_words}} / {{honne}}</li>
+                <li>{{human_translation}} / {{motion}} / {{category}}</li>
+              </ul>
+            </div>
+          </div>
+          <pre class="config-preview image-process-preview" id="imageProcessPreview">{}</pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Push / Deploy</h2>
+              <p>現在のダッシュボード内容で本番設定ファイルを置き換え、commit/pushしてdeployします。</p>
+            </div>
+            <div class="button-row">
+              <button class="ghost-button" id="refreshGitStatusButton" type="button">status</button>
+              <button class="primary-button" id="pushConfigButton" type="button">pushしてdeploy</button>
+              <button class="ghost-button" id="deployButton" type="button">mainを再deploy</button>
+            </div>
+          </div>
+          <div class="deploy-grid">
+            <label>
+              <span>commit message</span>
+              <input id="commitMessageInput" type="text" value="Update pickup production config" spellcheck="false">
+            </label>
+            <div class="deploy-help">
+              <span class="metric-label">対象</span>
+              <strong>config/pick-signal-config.json</strong>
+            </div>
+          </div>
+          <pre class="config-preview" id="deployPreview">status未取得</pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>ローカル設定JSON</h2>
+              <p>pushしてdeployで、このJSONが本番設定ファイルへ置き換えられます。</p>
+            </div>
+            <button class="ghost-button" id="copyConfigButton" type="button">copy</button>
+          </div>
+          <pre class="config-preview" id="configPreview">{}</pre>
+        </section>
+      </main>
+    </div>
+    <script src="admin.js?v=20260608-dashboard-prompt-control"></script>
+  </body>
+</html>

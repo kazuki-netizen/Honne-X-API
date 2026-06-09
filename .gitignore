@@ -1,0 +1,34 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.supabase-db-password
+supabase/.temp/
+.vercel/
+.x-oauth-request.json
+.x-access-token.out
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+.vite/
+coverage/
+*.log
+tmp-*.png
+tmp/
+.local/
+.claude/
+posthog-setup-report.md
+
+# Local/generated brochures unrelated to the Honne app source.
+nurse-fes-brochure.*
+assets/nurse-fes/
+
+# Older generated signal experiments not referenced by the current app.
+assets/signals/first-sound.png
+assets/signals/heavy-endurance.png
+assets/signals/nostalgic-vibration.png
+assets/signals/quiet-joy.png
+assets/signals/rehab-surprise.png
+assets/signals/suppressed-rage.png

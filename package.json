@@ -1,0 +1,17 @@
+{
+  "name": "honne-exhibition",
+  "version": "1.0.0",
+  "private": false,
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "admin": "python3 scripts/admin-server.py",
+    "lint": "node scripts/lint.js",
+    "test": "node --test",
+    "check": "npm run lint && npm test",
+    "supabase:cron": "node scripts/apply-supabase-cron.js",
+    "supabase:cron:dry-run": "node scripts/apply-supabase-cron.js --dry-run"
+  },
+  "dependencies": {
+    "posthog-node": "^5.35.14"
+  }
+}

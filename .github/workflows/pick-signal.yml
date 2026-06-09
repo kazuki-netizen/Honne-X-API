@@ -1,0 +1,69 @@
+name: Pick Signal
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run immediately, ignoring the scheduled pickup slot"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      high_follower:
+        description: "Require an author with at least 30,000 followers"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      audience:
+        description: "Optional test audience filter"
+        required: false
+        default: ""
+        type: choice
+        options:
+          - ""
+          - "business_it"
+      idempotency_key:
+        description: "Optional unique key for forced test runs"
+        required: false
+        default: ""
+
+concurrency:
+  group: pick-signal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Honne pickup endpoint
+        run: |
+          url="https://honne-exhibition.vercel.app/api/pick-signal?scheduler=1"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            url="${url}&force=1"
+            idempotency_key="${{ inputs.idempotency_key }}"
+            if [ -z "$idempotency_key" ]; then
+              idempotency_key="workflow-${{ github.run_id }}"
+            fi
+            url="${url}&idempotencyKey=${idempotency_key}"
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.high_follower }}" = "true" ]; then
+            url="${url}&highFollower=1"
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.audience }}" ]; then
+            url="${url}&audience=${{ inputs.audience }}"
+          fi
+          response_file="$(mktemp)"
+          status="$(curl --show-error --silent --output "$response_file" --write-out "%{http_code}" -H "Authorization: Bearer $HONNE_CRON_SECRET" "$url")"
+          cat "$response_file"
+          echo
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "Pickup endpoint returned HTTP $status" >&2
+            exit 1
+          fi
+        env:
+          HONNE_CRON_SECRET: ${{ secrets.HONNE_CRON_SECRET }}

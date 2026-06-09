@@ -1,0 +1,37 @@
+{
+  "prompts": {
+    "search": "SNSから、以下の特徴を持つ日本語の作品候補を複数探してください。\n\n探す方針:\n「怖い」「不安」、身体化された不穏さ、説明しすぎない動揺、静かな警戒感を探してください。\n「怖い」「不安」といった負の感情が手触り、匂い、重さ、温度、音、呼吸、視界、距離感、沈黙などに変換されている投稿を探してしてください。\n恐怖や不安をコンテンツ化している投稿ではなく、日常の中に少しだけ漏れている投稿を探してください。\n\n探すもの:\n\n### 1. 不安や怖さが身体感覚として漏れ出たポスト\n\n「怖い」「不安」と直接言い切るものではなく、その瞬間の手触り、匂い、重さ、温度、音、呼吸、視界の狭さなどに、不穏さがにじんでいるもの。\n\n例:\n今日の部屋、やけに空気が薄い\n帰り道の電灯の音だけずっと耳に残ってる\n布団が重いというより、部屋ごと沈んでる感じがする\n\nなぜ抽出するか:\n負の感情を説明している投稿ではなく、身体の側から感情が漏れている投稿のほうが、作為や演出が少ない。怖さや不安そのものではなく、それがどんな感覚に変換されているかを見る。\n\n### 2. 不安を隠そうとしているのに、比喩が浮いているポスト\n\n一見落ち着いて書こうとしているが、途中で急に「沈む」「濁る」「閉じる」「刺さる」「逃げ場がない」など、文脈から少し浮いた比喩が混じるもの。\n\n例:\nたぶん大丈夫なんだけど、窓の外だけ別の時間みたいに見える\n普通に帰ってきただけなのに、玄関の暗さが水の底みたいだった\n予定を確認しているだけなのに、紙の端がずっと冷たい\n\nなぜ抽出するか:\n本人が説明しようとしている内容よりも、途中で差し込まれる比喩のほうに、制御しきれていない感情の形が出るため。\n\n### 3. 怖さや不安を打ち消そうとする過剰な正当化\n\n「別に大丈夫」「気にしすぎではない」「普通に考えて」などの枕詞から始まり、自分の反応を必要以上に説明しているもの。ただし、攻撃的な反論や他者批判が中心のものは除外する。\n\n例:\n別に怖いとかじゃないけど、あの道だけは夜に通りたくない\n気にしすぎだと思うけど、あの通知音が鳴ると少し体が固まる\n普通に考えて何もないはずなのに、なぜか窓を何度も確認してしまう\n\nなぜ抽出するか:\n怖さや不安そのものより、それを否定しようとする言い回しに、防衛の輪郭が出るため。ただし、投稿者の人格診断には使わず、その投稿単体の表現として扱う。\n\n### 4. インセンティブのない短い不穏な独り言\n\n誰に説明するでもなく、いいねを狙っている感じも薄い、短く脈絡の少ない投稿。恐怖や不安が直接語られず、余白として残っているもの。\n\n例:\n廊下が長い\n今日は音が近い\nなんか、帰りたくない\n窓、閉めたっけ\n\nなぜ抽出するか:\n説明や物語化の前に出る短い言葉には、感情の未処理な状態が残りやすい。過度な自虐、露悪、ホラー演出、流行語化された不安表現は除外する。\n\n抽出の優先順位:\n社会的に整った投稿、仕事や日常の報告、知的な整理などのスペックが見える投稿と、その中に身体的な不穏さや感覚のノイズが混じっている投稿を優先する。\nただし、投稿者を分析、診断、分類、暴露する目的では扱わない。候補はあくまで公開投稿に現れた表現のサンプルとして扱う。\n\nNG:\n政治、ニュースへの反応、宣伝、告知、キャンペーン\n過度な自虐、自傷を示唆する内容、希死念慮、具体的な危険行動\nホラー作品や怪談の宣伝、創作告知\n流行語の多用、ミーム化された不安表現\nリプライ\n動画投稿、または意味が動画に依存する投稿\n投稿者を分析、診断、分類、暴露するような扱い\nハッシュタグのついている投稿\n\n引用投稿は、表示されている本文だけで静かな独白として成立する場合のみ可。\n投稿は公開情報として扱い、その人の人格全体の証拠として扱わないでください。\n毎回、できるだけ違う作者、違う日常感覚、違う沈黙を選んでください。\n\n実在確認:\nx_search の検索結果に実在する公開X投稿URLだけを、そのまま正確に列挙してください。\nユーザー名や status ID を推測、生成、補完しないでください。\nURLを確実に確認できない場合は、その候補を捨てて別の投稿を探してください。\n可能なら6から8件の候補URLを出してください。\n\nReturn only candidate X post URLs, one per line. Do not include notes or markdown.\n\n実行時データ:\n{{language_settings}}\n\n採用/除外ポリシー:\n{{policy}}\n\n実行時フィルター:\n{{runtime_filters}}\n\nフォロワー下限指定時の追加条件:\n{{high_follower_search}}\n\n既に採用済みで除外するURL:\n{{excluded_urls}}\n\nフォールバック検索語:\n{{fallback_queries}}",
+    "highFollowerSearch": "フォロワー下限指定時の追加条件:\n- 著者が指定フォロワー下限以上である可能性が高い公開X投稿URLを多めに探す。\n- ただし探索プロンプトの採用/除外条件を上書きしない。\n- フォロワー数の説明ではなく、検証可能な実在URLを優先する。\n- アイドル、芸能、スポーツ、ファンアカウント等を避けたい場合は、ここに明示する。",
+    "selection": "以下は oEmbed で実在確認済みの公開X投稿候補です。この候補リストの中から、日本語の「静かな独白」として最も合うものを1件だけ選んでください。\n\n重要:\n- post_url は候補リストにあるURLを完全一致で返してください。\n- original_post は候補リストにある original_post をそのまま返してください。\n- 候補リストにないURL、本文、作者を作らないでください。\n\nReturn only JSON with these exact keys:\nauthor, author_followers, post_url, original_post, category, motion, surface_words, honne, human_translation, reply_text, hashtags\n\n各フィールドの役割:\n- motion: 投稿から拾った「外側の動き」や「小さな場面」を短い観察ラベルで書く。8〜18文字程度。例: 不安で眠れない / 会えることがうれしい / 置いていかれたくない\n- human_translation: 投稿の奥にある必要・願い・怖さを、一人称の人間語として書く。「私は、」で始める。投稿の要約ではなく、奥にある静かな必要を翻訳する。\n- motion と human_translation は同じ文にしない。motion は場面名、human_translation は内側の必要。\n\n候補リスト:\n{{verified_candidates}}",
+    "selectionContract": "Return only JSON with these exact keys:\nauthor, author_followers, post_url, original_post, category, motion, surface_words, honne, human_translation, reply_text, hashtags\n\n必須条件:\n- post_url は候補リスト内のURLと完全一致。\n- original_post は候補リスト内の original_post と完全一致。\n- 候補リストにないURL、本文、作者を作らない。\n- author_followers は整数。正確に不明な場合は確認できる範囲の推定値。\n- JSON以外の文章、markdown、説明文を返さない。\n\n各フィールドの仕様:\n- author: 投稿者名または @username。\n- author_followers: 投稿者のフォロワー数。整数のみ。\n- post_url: 候補リスト内の投稿URLと完全一致。\n- original_post: 候補リスト内の original_post と完全一致。要約・翻訳・補足しない。\n- category: 投稿を展示内で分類する短いカテゴリ名。\n- motion: 投稿から拾った「外側の動き」または「小さな場面」を短い観察ラベルで書く。8〜18文字程度。文章にしすぎない。\n- surface_words: 投稿の表面にある内容を短く忠実に抽出する。創作しない。\n- honne: 投稿の奥にある、まだ言葉になりきっていない本当の声を、診断ではなく柔らかい観察として書く。\n- human_translation: honne を一人称の人間語に翻訳する。「私は、」で始める。投稿の要約ではなく、奥にある必要・願い・怖さを書く。\n- reply_text: Xに返信するための短い一文。返信プロンプトが別途ある場合は、その方針に従う。\n- hashtags: 感情テーマと分類に基づく3〜6個のハッシュタグ配列。\n\n分離ルール:\n- motion と human_translation は同じ文にしない。\n- motion は「場面名・動きのラベル」。\n- human_translation は「内側の必要を一人称で翻訳した文」。\n- surface_words は表面、honne は奥、human_translation は一人称翻訳として役割を分ける。\n- original_post, post_url, author は候補から取得した事実のみ。推測で補完しない。",
+    "authorAnalysis": "【目的】\nユング心理学の構造を用い、対象者の「自我（Ego）」が発する記号の背後にある、統合されていない「自己（Self）」の波形を特定する。\n\n【深層分析プロセス】\n1. 自我の仮面（Persona）の特定：\nプロフィールや投稿履歴から、相手が社会に適応するために身にまとっている「何者かとしての顔（知性、職業的立ち位置、承認への態度）」を特定する。\n2. 自己の漏洩（Shadow / Anima / Animus）の抽出：\n文体の中にある「ノイズ」「リズムの乱れ」「不自然な比喩」「身体的な痛覚（耳の冷たさ、震え、重さ）」を、自我の制御から漏れ出した「自己」の断片として抽出する。\n3. 構造的乖離（The Gap）の測定：\n「自我」が維持しようとする社会的な正当性と、「自己」が求めている根源的な欲求が、今どこで衝突し、どのような「孤独」や「渇き」を生んでいるかを特定する。\n\n対象ポスト:\n{{selected_post_context}}\n\n作者の公開情報:\n{{public_author_context}}",
+    "reply": "対象ポスト:\n{{selected_post_context}}\n\n作者分析:\n{{author_analysis}}\n\n現在の返信候補:\n{{current_reply_text}}\n\n出力:\n- Xへ投稿する返信文だけを書く。\n- 作者分析の内容を直接説明しない。\n- 元ポストへの自然な返信として成立させる。\n- JSON、markdown、説明文は返さない。",
+    "artwork": "元ポスト:\n{{original_post}}\n\n表面にある言葉:\n{{surface_words}}\n\n奥に見えた声:\n{{honne}}\n\n人間語訳:\n{{human_translation}}\n\n動き:\n{{motion}}\n\nこの情報を、文字として描かず、1枚の絵にする。\n入力された投稿文から、その人の視界に映っているはずの「世界の解像度」を抽出して、その人の中の時間軸や場所などを汲み取り、1枚の絵にする。みんなが素敵だなと思う絵にすること。\n\nNG:\n・気持ち悪さを感じるような絵にはしないこと\n・身体が切断されたような気持ち悪いものにしないこと\n・ひとつのポストで、展覧会のような複数の絵にしないこと\n・元ポストの情景と異なるものにしないこと\n・毎回違うテイストの絵を制作すること",
+    "imageGuard": "Do not render readable characters, Japanese text, English text, handwriting, captions, signs, labels, numbers, logos, UI, screenshots, or watermarks anywhere in the image.\nDo not make an infographic, poster, comic page, document, book cover, quote card, menu, signboard, or social media screenshot.\nDo not include typography-like strokes, fake letters, pseudo-text, calligraphy, subtitles, speech balloons, or text boxes.\nDo not include portraits or identifiable people unless the dashboard artwork prompt explicitly allows it.\nDo not imitate a specific living artist, brand, copyrighted character, or famous artwork."
+  },
+  "policy": {
+    "positive": "不安や怖さが漏れ出ているポスト\n\n抽出の優先順位:\n社会的に整った投稿、仕事や日常の報告、知的な整理などのスペックが見える投稿と、その中に身体的な不穏さや感覚のノイズが混じっている投稿を優先する。",
+    "negative": "政治、ニュース反応、宣伝、告知\n過度な自虐、攻撃、晒し、診断が必要な投稿\nリプライ、動画依存、画像だけで意味が成立する投稿\n流行語やミームに強く依存する投稿\n投稿者の人格全体を推測させる扱い",
+    "notes": "検索は候補URLだけを拾う。\n実在確認はoEmbedで行う。\n選定モデルには確認済み候補だけを渡す。\n画像生成は採用後に1枚だけ。"
+  },
+  "museumDefinition": {
+    "purpose": "",
+    "experience": ""
+  },
+  "languageSettings": {
+    "source_language": "Japanese",
+    "x_search_lang": "ja",
+    "output_language": "Japanese",
+    "selection_language_rule": "Select Japanese quiet monologue posts. Keep original_post exactly as found.",
+    "fallback_queries": {
+      "default": [
+        "(雨 OR 朝 OR 夜 OR 電車 OR 音 OR 光 OR 眠い OR 帰り道)",
+        "(寒い OR 暑い OR 窓 OR 部屋 OR 散歩 OR 夕方 OR 生活)"
+      ],
+      "business_it": [
+        "(仕事 OR 開発 OR AI OR プロダクト OR 経営 OR エンジニア)",
+        "(スタートアップ OR 技術 OR 研究 OR デザイン OR 投資)"
+      ]
+    }
+  }
+}

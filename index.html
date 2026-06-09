@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Honne | ウェブ展示</title>
+    <meta
+      name="description"
+      content="社会の言葉を、人間の声に戻すための参加型ウェブ展示。"
+    >
+    <link rel="preload" href="assets/optimized/hero-honne.jpg" as="image">
+    <link rel="stylesheet" href="styles.css?v=language-20260604">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="site-header" data-shell>
+      <a class="brand" href="#/">
+        <span class="brand-mark">H</span>
+        <span>
+          <span class="brand-name">Honne</span>
+          <span class="brand-sub">ウェブ展示</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主要ナビゲーション">
+        <a href="#/signals">シグナル</a>
+        <a href="#/archive">アーカイブ</a>
+      </nav>
+    </header>
+    <main id="main" class="app" tabindex="-1"></main>
+    <footer class="site-footer">
+      <p>Xの投稿から、感情の動きを拾い、絵にする。</p>
+      <a href="#/signals">シグナルを見る</a>
+    </footer>
+    <script src="config.public.js"></script>
+    <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId setPersonPropertiesForFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||(window.posthog=[]));
+      var _cfg = window.HONNE_CONFIG || {};
+      posthog.init(_cfg.POSTHOG_KEY || "", {
+        api_host: _cfg.POSTHOG_HOST || "https://us.i.posthog.com",
+        defaults: "2026-01-30",
+        capture_exceptions: true
+      });
+    </script>
+    <script src="app.js?v=language-20260604" defer></script>
+  </body>
+</html>
